@@ -1,4 +1,4 @@
-package com.example.pertemuan11.uicontroller
+package com.example.mydatasiswa.uicontroller
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -6,17 +6,17 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.pertemuan11.uicontroller.route.DestinasiEntry
-import com.example.pertemuan11.uicontroller.route.DestinasiHome
-import com.example.pertemuan11.view.EntrySiswaScreen
-import com.example.pertemuan11.view.HomeScreen
+import com.example.mydatasiswa.uicontroller.route.DestinasiEntry
+import com.example.mydatasiswa.uicontroller.route.DestinasiHome
+import com.example.mydatasiswa.view.EntrySiswaScreen
+import com.example.mydatasiswa.view.HomeScreen
 
 @Composable
 fun DataSiswaApp(
     navController: NavHostController = rememberNavController(),
-    modifier: Modifier
+    modifier: Modifier = Modifier
 ) {
-    HostNavigasi(navController = navController)
+    HostNavigasi(navController = navController, modifier = modifier)
 }
 
 @Composable
@@ -27,15 +27,17 @@ fun HostNavigasi(
     NavHost(
         navController = navController,
         startDestination = DestinasiHome.route,
-        modifier = Modifier
+        modifier = modifier
     ) {
         composable(DestinasiHome.route) {
             HomeScreen(
-                navigateToItemEntry = { navController.navigate(DestinasiEntry.route) },
+                navigateToItemEntry = { navController.navigate(DestinasiEntry.route) }
             )
         }
         composable(DestinasiEntry.route) {
-            EntrySiswaScreen(navigateBack = { navController.navigate(DestinasiHome.route) })
+            EntrySiswaScreen(
+                navigateBack = { navController.navigate(DestinasiHome.route) }
+            )
         }
     }
 }

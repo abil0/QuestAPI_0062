@@ -1,5 +1,6 @@
-package com.example.pertemuan11.uicontroller.route
-import com.example.pertemuan11.R
+package com.example.mydatasiswa.uicontroller.route
+
+import com.example.mydatasiswa.R
 
 object DestinasiHome : DestinasiNavigasi {
     override val route = "home"

@@ -1,4 +1,4 @@
-package com.example.pertemuan11.viewmodel
+package com.example.mydatasiswa.viewmodel
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -12,7 +12,7 @@ class EntryViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : Vie
     var uiStateSiswa by mutableStateOf(UIStateSiswa())
         private set
 
-    /* Fungsi untuk memvalidasi input */
+
     private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa): Boolean {
         return with(uiState) {
             nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
@@ -20,18 +20,18 @@ class EntryViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : Vie
     }
 
     fun updateUiState(detailSiswa: DetailSiswa) {
-        uiStateSiswa =
-            UIStateSiswa(
-                detailSiswa = detailSiswa,
-                isEntryValid = validasiInput(detailSiswa)
-            )
+        uiStateSiswa = UIStateSiswa(
+            detailSiswa = detailSiswa,
+            isEntryValid = validasiInput(detailSiswa)
+        )
     }
 
-    /* Fungsi untuk menyimpan data yang di entry */
+
     suspend fun addSiswa() {
         if (validasiInput()) {
-            val sip: Response<Void> =
-                repositoryDataSiswa.postDataSiswa(uiStateSiswa.detailSiswa.toDataSiswa())
+            val sip: Response<Void> = repositoryDataSiswa.postDataSiswa(
+                uiStateSiswa.detailSiswa.toDataSiswa()
+            )
             if (sip.isSuccessful) {
                 println("Sukses Tambah Data : ${sip.message()}")
             } else {

@@ -1,12 +1,12 @@
-package com.example.pertemuan11.apiservice
+package com.example.mydatasiswa.apiservice
 
-import com.example.pertemuan11.modeldata.DataSiswa
+import com.example.mydatasiswa.modeldata.DataSiswa
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
 
 interface ServiceApiSiswa {
-    @GET("bacaTeman.php")
+    @GET("bacateman.php")
     suspend fun getSiswa(): List<DataSiswa>
 
     @POST("insertTM.php")

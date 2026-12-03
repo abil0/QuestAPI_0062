@@ -1,4 +1,4 @@
-package com.example.pertemuan11.viewmodel
+package com.example.mydatasiswa.viewmodel
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
