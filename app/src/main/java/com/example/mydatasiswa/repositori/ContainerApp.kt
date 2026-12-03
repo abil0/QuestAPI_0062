@@ -14,24 +14,25 @@ interface ContainerApp {
 }
 
 class DefaultContainerApp : ContainerApp {
-    private val baseurl = "http://10.173.76.239:8000/"
+    private val baseUrl = "http://192.168.1.20/umyTI/"
 
-    val logging = HttpLoggingInterceptor().apply {
+    private val logging = HttpLoggingInterceptor().apply {
         level = HttpLoggingInterceptor.Level.BODY
     }
-    val klien = OkHttpClient.Builder()
+
+    private val klien = OkHttpClient.Builder()
         .addInterceptor(logging)
         .build()
 
+    private val json = Json {
+        ignoreUnknownKeys = true
+        prettyPrint = true
+        isLenient = true
+    }
+
     private val retrofit: Retrofit = Retrofit.Builder()
-        .baseUrl(baseurl)
-        .addConverterFactory(
-            Json {
-                ignoreUnknownKeys = true
-                prettyPrint = true
-                isLenient = true
-            }.asConverterFactory("application/json".toMediaType())
-        )
+        .baseUrl(baseUrl)
+        .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
         .client(klien)
         .build()
 
@@ -46,8 +47,9 @@ class DefaultContainerApp : ContainerApp {
 
 class AplikasiDataSiswa : Application() {
     lateinit var container: ContainerApp
+
     override fun onCreate() {
         super.onCreate()
-        this.container = DefaultContainerApp()
+        container = DefaultContainerApp()
     }
 }
