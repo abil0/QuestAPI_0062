@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "pertemuan11"
+rootProject.name = "MyDataSiswa"
 include(":app")
  

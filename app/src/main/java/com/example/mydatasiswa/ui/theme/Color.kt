@@ -1,4 +1,4 @@
-package com.example.pertemuan11.ui.theme
+package com.example.mydatasiswa.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
